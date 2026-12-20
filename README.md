@@ -1,185 +1,410 @@
 # 🗳️ NextGen Voting System
 
-A secure online voting platform for college elections, built with **Spring Boot**, **React** and **MySQL**.
-Students register and log in with an email OTP, vote once per position, and the admin sees live results.
+<div align="center">
+### A secure, web-based college election management system built with Java Servlets, JSP, and MySQL.
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![CI](https://github.com/anuragshigwan69/Nextgen_Voting_System/actions/workflows/ci.yml/badge.svg)
+<br/>
 
-> This project was first built with Java Servlets and JSP, and used to run the official Computer
-> Engineering department election. That original version is kept in the
-> [`legacy-servlet`](https://github.com/anuragshigwan69/Nextgen_Voting_System/tree/legacy-servlet) branch.
-> This branch is a full rewrite as a Spring Boot REST API with a React frontend.
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JSP](https://img.shields.io/badge/JSP-Dynamic%20Web-007396?style=for-the-badge&logo=java&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Tomcat](https://img.shields.io/badge/Apache%20Tomcat%2011-Server-F8DC75?style=for-the-badge&logo=apachetomcat&logoColor=black)
+![Eclipse](https://img.shields.io/badge/Eclipse%20IDE-Dynamic%20Web%20Project-2C2255?style=for-the-badge&logo=eclipseide&logoColor=white)
+![Security](https://img.shields.io/badge/OTP-Verified%20Secure-28a745?style=for-the-badge&logo=shield&logoColor=white)
 
-## Screenshots
+</div>
 
-| Student ballot | Admin results |
-|---|---|
-| ![Student ballot](docs/screenshots/student-ballot.jpg) | ![Admin results](docs/screenshots/admin-results.jpg) |
+---
 
-![Admin overview](docs/screenshots/admin-overview.jpg)
+## 📌 Table of Contents
 
-## Features
+- [About the Project](#-about-the-project)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Database Setup](#-database-setup)
+- [Installation & Setup](#-installation--setup)
+- [How It Works](#-how-it-works)
+- [Screenshots](#-screenshots)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Author](#-author)
 
-**Students**
-- Register with name, ZPRN, college email, class and division; confirm the email with a 6-digit OTP
-- Two-step login: ZPRN + password, then a fresh email OTP
-- Forgot password with OTP
-- See every position and its candidates (with photos) and vote once per position
+---
 
-**Admin**
-- Start, stop and reset the election
-- Add and delete positions and candidates (with photo upload)
-- Add students, delete a student, or remove a whole class at once
-- Live results per position with vote counts, percentages and the leading candidate
-- Dashboard with turnout statistics
+## 📖 About the Project
 
-**Security**
-- Passwords hashed with **BCrypt**
-- **JWT** authentication with **Spring Security**; `STUDENT` and `ADMIN` roles protect every API
-- OTPs are stored hashed, expire after 5 minutes and lock after 5 wrong attempts
-- One vote per student per position, enforced by the service **and** a database unique constraint
-  (so two simultaneous requests can't both be counted)
-- Voting is only accepted while the election is active
-- No secrets in the code: database, JWT and email settings come from environment variables
+**NextGen Voting System** is a full-featured, secure online voting platform designed specifically for **college elections**. It enables students to register, verify their identity via OTP, and cast votes for candidates running for specific posts — all within a controlled and transparent environment.
 
-## Tech stack
+The system is divided into two main sides:
+
+- 🎓 **Student Side** — Register, verify via OTP, login, and cast votes securely.
+- 🛠️ **Admin Side** — Manage students, candidates, classes, and control the entire election lifecycle.
+
+> The goal is to eliminate manual ballot-based voting and replace it with a **tamper-proof, OTP-secured digital election system** that ensures every vote is authentic and traceable.
+
+---
+
+## ✨ Features
+
+### 🎓 Student Features
+
+- ✅ Register with College ID, Email, and Password
+- ✅ OTP-based email verification during registration
+- ✅ Secure login with college credentials
+- ✅ View all candidates for each election post
+- ✅ Cast vote for preferred candidates
+- ✅ Change or reset password via OTP verification
+- ✅ Forgot password flow with email OTP
+
+### 🛠️ Admin Features
+
+- ✅ Secure admin login panel
+- ✅ Full election lifecycle control:
+  - ▶️ Start election
+  - ⏹️ Stop election
+  - 🔄 Reset election
+- ✅ Add and remove candidates for specific posts
+- ✅ Add and manage students
+- ✅ Assign students to their respective classes
+- ✅ Manually set or reset student passwords
+- ✅ View real-time vote counts per candidate
+- ✅ View results by position / post
+
+### 🔒 Security Features
+
+- ✅ OTP sent to registered college email for every sensitive action
+- ✅ OTP-verified registration, login, and password changes
+- ✅ Session-based authentication (separate sessions for admin and students)
+- ✅ Admin-only access to election controls and sensitive data
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Backend | Java 21, Spring Boot 4, Spring Web MVC, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), Bean Validation, Spring Mail |
-| Frontend | React 19, React Router, Axios, Vite |
-| Database | MySQL 8 (H2 in-memory for tests and local dev) |
-| Testing | JUnit 5, Spring Boot Test, MockMvc (28 tests) |
-| DevOps | Docker, Docker Compose, nginx, GitHub Actions CI |
+| Project Type | Dynamic Web Project (Eclipse IDE) |
+| Backend | Java 17 — Servlets |
+| Frontend | JSP, HTML, CSS, JavaScript |
+| Database | MySQL 8+ |
+| Server | Apache Tomcat 11 |
+| Email / OTP | Jakarta Mail (angus-mail-2.0.2) |
+| Build | Eclipse Java EE Builder (no Maven) |
 
-## Architecture
+**External JARs (placed manually in `WEB-INF/lib/`):**
+
+| JAR File | Purpose |
+|---|---|
+| `angus-mail-2.0.2.jar` | SMTP email sending for OTP |
+| `jakarta.activation-api-2.1.3.jar` | Mail activation API |
+| `jakarta.mail-2.0.1.jar` | Jakarta Mail implementation |
+| `jakarta.mail-api-2.1.3.jar` | Jakarta Mail API |
+| `jakarta.servlet-api-6.0.0.jar` | Servlet & JSP support |
+| `mysql-connector-j-9.5.0.jar` | MySQL JDBC driver |
+
+> ⚠️ This is **not a Maven project**. All JARs are added manually to `WEB-INF/lib/` and managed through Eclipse's build path.
+
+---
+
+## 📁 Project Structure
 
 ```
-React (Vite / nginx)  ──HTTP + JWT──►  Spring Boot REST API  ──JPA──►  MySQL
-                                           │
-                                           └── Gmail SMTP (OTP emails)
+Nextgen_Voting_System/
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/votingsystem/
+│               ├── AddCandidateServlet.java    ← Handles candidate addition logic
+│               └── VoteServlet.java            ← Handles vote submission logic
+│
+├── WebContent/  (or webapp/)
+│   │
+│   ├── index.jsp                               ← Landing / Home page
+│   ├── about.jsp                               ← About page
+│   ├── logout.jsp                              ← Student logout
+│   ├── dbTest.jsp                              ← DB connection test utility
+│   │
+│   ├── ── Student Flow ──────────────────────
+│   ├── studentRegister.jsp                     ← Student registration form
+│   ├── studentRegisterProcess.jsp              ← Registration backend process
+│   ├── studentLogin.jsp                        ← Student login page
+│   ├── studentLoginProcess.jsp                 ← Login backend process
+│   ├── studentDashboard.jsp                    ← Student dashboard
+│   ├── viewCandidates.jsp                      ← View all election candidates
+│   ├── voteProcess.jsp                         ← Vote submission handler
+│   │
+│   ├── ── OTP & Password Flow ───────────────
+│   ├── sendOtp.jsp                             ← Send OTP (login verification)
+│   ├── sendOtpRegister.jsp                     ← Send OTP (registration)
+│   ├── verifyOtp.jsp                           ← Verify OTP (login)
+│   ├── verifyOtpProcess.jsp                    ← OTP verification process
+│   ├── verifyOtpRegister.jsp                   ← OTP verification (registration)
+│   ├── otp.jsp                                 ← OTP entry page
+│   ├── setPassword.jsp                         ← Set new password after OTP
+│   ├── setPasswordProcess.jsp                  ← Set password backend process
+│   ├── forgotPassword.jsp                      ← Forgot password entry page
+│   ├── sendForgotOtp.jsp                       ← Send OTP for forgot password
+│   ├── verifyForgotOtp.jsp                     ← Verify forgot password OTP
+│   ├── verifyForgotOtpProcess.jsp              ← OTP process for forgot password
+│   ├── resetPassword.jsp                       ← Reset password form
+│   ├── resetPasswordProcess.jsp                ← Reset password backend process
+│   │
+│   ├── ── Admin Flow ────────────────────────
+│   ├── adminLogin.jsp                          ← Admin login page
+│   ├── adminLoginProcess.jsp                   ← Admin login processing
+│   ├── adminDashboard.jsp                      ← Admin control dashboard
+│   ├── adminLogout.jsp                         ← Admin logout
+│   ├── electionControl.jsp                     ← Start / Stop / Reset election
+│   ├── addCandidate.jsp                        ← Add new candidate
+│   ├── removeCandidate.jsp                     ← Remove a candidate
+│   ├── addStudent.jsp                          ← Add new student
+│   ├── viewStudents.jsp                        ← View all registered students
+│   ├── removeStudent.jsp                       ← Remove a student
+│   ├── removeClass.jsp                         ← Manage student classes
+│   ├── viewResults.jsp                         ← View overall election results
+│   ├── viewPositionResult.jsp                  ← Results filtered by post/position
+│   │
+│   ├── WEB-INF/
+│   │   ├── web.xml                             ← Servlet configuration & URL mappings
+│   │   └── lib/                                ← All external JAR dependencies
+│   │       ├── angus-mail-2.0.2.jar
+│   │       ├── jakarta.activation-api-2.1.3.jar
+│   │       ├── jakarta.mail-2.0.1.jar
+│   │       ├── jakarta.mail-api-2.1.3.jar
+│   │       ├── jakarta.servlet-api-6.0.0.jar
+│   │       └── mysql-connector-j-9.5.0.jar
+│   │
+│   └── images/                                 ← Image assets (logos, candidate photos)
+│
+├── build/
+│   └── classes/                                ← Compiled .class files (auto-generated)
+│
+├── .classpath                                  ← Eclipse build path configuration
+├── .project                                    ← Eclipse project descriptor
+└── .settings/                                  ← Eclipse workspace settings
 ```
 
-```
-backend/src/main/java/com/nextgen/voting
-├── controller/   REST endpoints (Auth, Public, Student, Admin)
-├── service/      Business logic (AuthService, OtpService, VoteService, ElectionService, ...)
-├── repository/   Spring Data JPA repositories
-├── entity/       JPA entities (Student, Candidate, Position, Vote, Election, OtpToken, Admin)
-├── dto/          Request/response records with validation
-├── security/     Spring Security config, JWT service and filter
-├── exception/    ApiException + global JSON error handler
-└── config/       Startup data seeding, static file serving for photos
+---
 
-frontend/src
-├── pages/        Home, Register, Login, ForgotPassword, StudentDashboard, AdminLogin
-├── pages/admin/  Overview, Positions, Candidates, Students, Results
-├── components/   Navbar, ProtectedRoute, Alert, ElectionBadge
-├── api.js        Axios client (adds the JWT, handles expiry)
-└── auth.jsx      Login state (React context)
-```
+## 🗄️ Database Setup
 
-## Run it with Docker (easiest)
+> ⚠️ **Database schema coming soon.** The SQL dump file will be added to this repository shortly.
 
-Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+Once the file is available, import it using:
 
 ```bash
-cp .env.example .env        # then edit .env and set JWT_SECRET and ADMIN_PASSWORD
-docker compose up --build
+mysql -u root -p < database/votingd.sql
 ```
 
-Open **http://localhost:3000**. Log in as admin at `/admin/login` with the `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env`.
+Or create the database manually:
 
-With `MAIL_ENABLED=false`, OTPs are printed in the backend log instead of emailed:
+```sql
+CREATE DATABASE votingdb;
+USE votingdb;
+-- Tables will be listed here once the schema file is added
+```
+
+After setting up the database, update the DB credentials inside the JSP files wherever you see a connection string like this:
+
+```java
+Connection conn = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/nextgen_voting_system", "root", "your_password"
+);
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### ✅ Prerequisites
+
+Make sure the following are installed on your machine:
+
+- Java JDK 17
+- Apache Tomcat 11
+- MySQL 8+
+- Eclipse IDE for Enterprise Java and Web Developers
+
+> ⚠️ This project does **not** use Maven or Gradle. It is a plain **Dynamic Web Project** managed entirely through Eclipse IDE.
+
+---
+
+### 🚀 Steps
+
+**1. Clone the repository**
 
 ```bash
-docker compose logs -f backend
+git clone https://github.com/anuragshigwan69/Nextgen_Voting_System.git
 ```
 
-## Run it locally for development
+**2. Open Eclipse and import the project**
 
-Requires Java 21+ and Node.js 20.19+.
+- Go to `File` → `Import` → `Existing Projects into Workspace`
+- Click `Browse` and select the cloned project folder
+- Click `Finish`
 
-**1. Backend** (no MySQL needed: the `dev` profile uses an in-memory database)
+**3. Add JARs to the Build Path**
 
+All required JARs are already inside `WEB-INF/lib/`. To confirm Eclipse recognises them:
+
+- Right-click the project → `Build Path` → `Configure Build Path`
+- Go to the `Libraries` tab
+- Click `Add JARs` → navigate to `WEB-INF/lib/` → select all JARs
+- Click `Apply and Close`
+
+**4. Configure the Database**
+
+- Create your MySQL database (see [Database Setup](#-database-setup))
+- Open the relevant JSP files and update the DB connection credentials:
+
+```java
+Connection conn = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/nextgen_voting_system", "root", "your_password"
+);
+```
+
+**5. Configure Email / OTP Settings**
+
+- Open `sendOtp.jsp`, `sendOtpRegister.jsp`, and `sendForgotOtp.jsp`
+- Update the Gmail credentials:
+
+```java
+props.put("mail.smtp.host", "smtp.gmail.com");
+props.put("mail.smtp.port", "587");
+props.put("mail.smtp.auth", "true");
+props.put("mail.smtp.starttls.enable", "true");
+
+String senderEmail    = "your-email@gmail.com";
+String senderPassword = "your-app-password";
+```
+
+> 💡 Use a **Gmail App Password**, not your regular Gmail password.
+> Generate one here → [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
+
+**6. Add Tomcat Server in Eclipse**
+
+- Go to `Window` → `Preferences` → `Server` → `Runtime Environments`
+- Click `Add` → select `Apache Tomcat v11.0`
+- Browse to your Tomcat installation directory → click `Finish`
+
+**7. Deploy and Run**
+
+- Right-click the project → `Run As` → `Run on Server`
+- Select your Tomcat 11 server
+- Click `Finish`
+- Open your browser and navigate to:
+
+```
+http://localhost:8080/Nextgen_Voting_System/
+```
+
+---
+
+## 🔄 How It Works
+
+### 🎓 Student Registration & Login Flow
+
+```
+1. Student opens Registration Form
+         (College ID + Email + Password)
+                    ↓
+2. OTP is automatically sent to the registered college email
+                    ↓
+3. Student enters OTP → Verified → Sets Password
+                    ↓
+4. Student logs in with College ID + Password
+                    ↓
+5. Student Dashboard → View Candidates → Cast Vote
+```
+
+### 🛠️ Admin Flow
+
+```
+1. Admin logs in with secure credentials
+                    ↓
+2. Admin Dashboard opens
+                    ↓
+      ┌──────────────────────────────────────┐
+      │  Manage Students & Assign Classes    │
+      │  Add / Remove Election Candidates    │
+      │  Election Control (Start/Stop/Reset) │
+      │  Set or Reset Student Passwords      │
+      │  View Vote Counts & Results          │
+      └──────────────────────────────────────┘
+```
+
+### 🔑 Forgot Password Flow
+
+```
+1. Student clicks "Forgot Password"
+                    ↓
+2. Enters College ID / Registered Email
+                    ↓
+3. OTP is sent to the registered email
+                    ↓
+4. Student enters and verifies OTP
+                    ↓
+5. Student sets a new password successfully
+```
+
+---
+
+## 📸 Screenshots
+
+> 🖼️ *Screenshots will be added soon. Contributions welcome!*
+
+| Page | Preview |
+|---|---|
+| 🏠 Home Page | *Coming soon* |
+| 🎓 Student Dashboard | *Coming soon* |
+| 🛠️ Admin Dashboard | *Coming soon* |
+| 🏅 View Candidates | *Coming soon* |
+| 📊 Election Results | *Coming soon* |
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+**1.** Fork the repository
+
+**2.** Create your feature branch:
 ```bash
-cd backend
-./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+git checkout -b feature/your-feature-name
 ```
 
-On Windows use `mvnw.cmd` instead of `./mvnw`. The API runs on http://localhost:8080.
-The default admin is `admin` / `ChangeMe@123` (change it with the `ADMIN_PASSWORD` environment variable).
-
-To use MySQL instead, start MySQL, then run without the `dev` profile and set `DB_URL`, `DB_USERNAME`
-and `DB_PASSWORD` (defaults: `jdbc:mysql://localhost:3306/votingdb`, `root`, `root`).
-
-**2. Frontend**
-
+**3.** Commit your changes:
 ```bash
-cd frontend
-npm install
-npm run dev
+git commit -m "Add: your feature description"
 ```
 
-Open http://localhost:5173. Vite forwards `/api` calls to the backend.
-
-## Configuration
-
-| Variable | Purpose | Default |
-|---|---|---|
-| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection | `localhost:3306/votingdb`, `root`, `root` |
-| `JWT_SECRET` | Signs login tokens (32+ characters) | dev-only value |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Admin account created on first start | `admin` / `ChangeMe@123` |
-| `MAIL_ENABLED` | `true` to email OTPs, `false` to log them | `false` |
-| `MAIL_USERNAME`, `MAIL_PASSWORD` | Gmail address and [App Password](https://myaccount.google.com/apppasswords) | empty |
-| `CORS_ORIGINS` | Frontend URLs allowed to call the API | `http://localhost:5173` |
-| `UPLOAD_DIR` | Folder for candidate photos | `uploads` |
-
-## REST API
-
-| Method | Endpoint | Who | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register and receive an email OTP |
-| POST | `/api/auth/register/verify` | Public | Confirm the registration OTP |
-| POST | `/api/auth/login` | Public | Check ZPRN + password and send a login OTP |
-| POST | `/api/auth/login/verify` | Public | Confirm the login OTP and get a JWT |
-| POST | `/api/auth/forgot-password` | Public | Send a password-reset OTP |
-| POST | `/api/auth/reset-password` | Public | Reset the password with the OTP |
-| POST | `/api/auth/admin/login` | Public | Admin login, returns a JWT |
-| GET | `/api/public/election` | Public | Election status |
-| GET | `/api/public/ballot` | Public | Positions with their candidates |
-| GET | `/api/student/me` | Student | Profile and positions already voted for |
-| POST | `/api/student/votes` | Student | Cast a vote `{ "candidateId": 1 }` |
-| GET | `/api/admin/stats` | Admin | Dashboard numbers |
-| GET/POST/DELETE | `/api/admin/students` | Admin | List, add, remove a class |
-| DELETE | `/api/admin/students/{id}` | Admin | Delete one student |
-| GET/POST | `/api/admin/positions` | Admin | List and add positions |
-| DELETE | `/api/admin/positions/{id}` | Admin | Delete a position |
-| GET/POST | `/api/admin/candidates` | Admin | List and add candidates (multipart, with photo) |
-| DELETE | `/api/admin/candidates/{id}` | Admin | Delete a candidate |
-| POST | `/api/admin/election/start` · `stop` · `reset` | Admin | Control the election |
-| GET | `/api/admin/results` | Admin | Vote counts per position |
-
-Errors come back as JSON: `{ "error": "You have already voted for President." }`
-
-## Tests
-
+**4.** Push to the branch:
 ```bash
-cd backend
-./mvnw test
+git push origin feature/your-feature-name
 ```
 
-28 JUnit tests run the real application against an in-memory database, covering registration and
-OTP login, OTP expiry and lockout, password reset, voting rules (closed election, double votes,
-one vote per position), the database constraint, admin-only access and file-upload validation.
-GitHub Actions runs them, builds the frontend and builds both Docker images on every push.
+**5.** Open a **Pull Request**
 
-## Authors
+---
 
-Anurag Shigwan, Vinayak and Kaustubh built the original Servlet/JSP version.
-The Spring Boot + React rewrite is by Anurag Shigwan.
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+
+## 👨‍💻 Author
+anurag , vinayak , kaustubh
+
+<div align="center">
+
+Built with ❤️ for secure and transparent college elections.
+
+⭐ **If you found this project useful, please give it a star!** ⭐
+
+*For any issues or suggestions, feel free to open an [issue](https://github.com/anuragshigwan69/Nextgen_Voting_System/issues).*
+
+</div>
