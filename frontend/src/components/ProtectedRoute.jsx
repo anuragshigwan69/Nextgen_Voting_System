@@ -1,0 +1,10 @@
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../auth.jsx';
+
+/** Shows the page only to a logged-in user with the right role. */
+export default function ProtectedRoute({ role, children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to={role === 'ADMIN' ? '/admin/login' : '/login'} replace />;
+  if (user.role !== role) return <Navigate to="/" replace />;
+  return children;
+}
